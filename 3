@@ -1,0 +1,45 @@
+class Cat:
+    def __init__(self, name):
+        self.name = name
+        self.hunger = 50    # рівень голоду (0–100)
+        self.energy = 50   # рівень енергії (0–100)
+
+    def eat(self):
+        if self.hunger > 0:
+            self.hunger -= 20
+            if self.hunger < 0:
+                self.hunger = 0
+            print(self.name, "їсть 🐟")
+        else:
+            print(self.name, "не голодний")
+
+    def sleep(self):
+        self.energy += 30
+        if self.energy > 100:
+            self.energy = 100
+        print(self.name, "спить 😴")
+
+    def play(self):
+        if self.energy >= 20:
+            self.energy -= 20
+            self.hunger += 10
+            print(self.name, "грається 🧶")
+        else:
+            print(self.name, "втомився і не хоче гратися")
+
+    def status(self):
+        print(
+            "Котик:", self.name,
+            "| Голод:", self.hunger,
+            "| Енергія:", self.energy
+        )
+
+
+# ---- Симуляція життя ----
+cat = Cat("Мурчик")
+
+cat.status()
+cat.play()
+cat.eat()
+cat.sleep()
+cat.status()
